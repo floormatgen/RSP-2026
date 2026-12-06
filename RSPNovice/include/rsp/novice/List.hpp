@@ -112,7 +112,7 @@ public:
     if (self._count == 0) {
       throw ListOutOfBoundsException(0, 0);
     }
-    return self._front->value;
+    return std::forward_like<Self>(self._front->value);
   };
   
   template<typename Self>
@@ -121,7 +121,7 @@ public:
     if (self._count == 0) {
       throw ListOutOfBoundsException(0, 0);
     }
-    return self._back->value;
+    return std::forward_like<Self>(self._back->value);
   }
 
 };
