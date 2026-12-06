@@ -10,6 +10,8 @@ target_sources(
   RSPNoviceTests
   PRIVATE
     "BSTTests.cpp"
+    "GraphTests.cpp"
+    "conceptsTests.cpp"
 )
 
 include(GoogleTest)

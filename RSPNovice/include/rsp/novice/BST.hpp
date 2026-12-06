@@ -37,7 +37,7 @@ struct BSTNode {
   }
   
   [[nodiscard]]
-  bool contains(const T& testValue) {
+  bool contains(const T& testValue) const noexcept {
     if (value == testValue) {
       return true;
     } else if (testValue < value) {
@@ -114,12 +114,13 @@ public:
   }
   
   [[nodiscard]]
-  bool contains(const T& testValue) {
+  bool contains(const T& testValue) const noexcept {
     if (root == nullptr) { return false; }
     return root->contains(testValue);
   }
   
   void remove(const T& valueToRemove) {
+    if (root == nullptr) { return; }
     detail::BSTNode<T>::_removeImpl(root, valueToRemove);
   }
 

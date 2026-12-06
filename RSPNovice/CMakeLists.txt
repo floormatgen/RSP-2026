@@ -20,6 +20,8 @@ target_sources(
     FILES
       "${rsp_novice_include_dir}/novice.hpp"
       "${rsp_novice_include_dir}/BST.hpp"
+      "${rsp_novice_include_dir}/Graph.hpp"
+      "${rsp_novice_include_dir}/concepts.hpp"
 )
 
 # MARK: - Testing
