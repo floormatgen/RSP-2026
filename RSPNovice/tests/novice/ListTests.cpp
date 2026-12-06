@@ -2,10 +2,19 @@
 
 #include <string>
 #include <utility>
+#include <ranges>
 
+#include "rsp/novice/concepts.hpp"
 #include "rsp/novice/List.hpp"
 
 using namespace rsp::novice;
+
+namespace {
+
+List<std::string> makeSimpleList();
+List<std::string> makeListByConsumingRange(Sequence<std::string> auto&& range);
+
+} /* <anonymous> */
 
 TEST(ListTests, CanCreateList) {
   List<int> list;
@@ -42,3 +51,62 @@ TEST(ListTests, ThrowsOnBadBackAccess) {
   const List<std::string> list;
   ASSERT_THROW(std::ignore = list.back(), ListOutOfBoundsException);
 }
+
+TEST(ListTests, ThrowsOnEmptySubscript) {
+  const List<std::string> list;
+  ASSERT_THROW(std::ignore = list[0], ListOutOfBoundsException);
+}
+
+TEST(ListTests, CanSubscriptNear) {
+  const List<std::string> list = makeSimpleList();
+  ASSERT_EQ(list[0], "hello");
+  ASSERT_EQ(list[1], "world");
+}
+
+TEST(ListTests, CanSubscriptFar) {
+  const List<std::string> list = makeSimpleList();
+  ASSERT_EQ(list[8], "This string is very very really very long");
+  ASSERT_EQ(list[7], "eggs");
+}
+
+TEST(ListTests, ThrowsOnInvalidSubscript) {
+  const List<std::string> list = makeSimpleList();
+  ASSERT_THROW(std::ignore = list[9], ListOutOfBoundsException);
+}
+
+TEST(ListTests, CanModifyThroughSubscript) {
+  List<std::string> list = makeSimpleList();
+  auto& location = list[8];
+  ASSERT_EQ(location, "This string is very very really very long");
+  location = "No it's not";
+  ASSERT_EQ(location, list[8]);
+}
+
+// MARK: - Utility
+
+namespace {
+
+List<std::string> makeSimpleList() {
+  std::string strings[] = {
+    /* [0] */ "hello",
+    /* [1] */ "world",
+    /* [2] */ "hello, world",
+    /* [3] */ "foo",
+    /* [4] */ "bar",
+    /* [5] */ "baz",
+    /* [6] */ "spam",
+    /* [7] */ "eggs",
+    /* [8] */ "This string is very very really very long",
+  };
+  return makeListByConsumingRange(strings);
+}
+
+List<std::string> makeListByConsumingRange(Sequence<std::string> auto&& range) {
+  List<std::string> list;
+  std::ranges::for_each(range, [&](auto&& e) {
+    list.append(std::move(e));
+  });
+  return list;
+}
+
+} /* <anonymous> */

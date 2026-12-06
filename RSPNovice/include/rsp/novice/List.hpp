@@ -31,11 +31,19 @@ struct ListNode {
 namespace rsp::novice {
 
 /// Thrown when attempting to access a list outside of its bounds
-struct ListOutOfBoundsException: public std::out_of_range {
-  /// The amount of elements within the list
-  std::size_t size;
-  /// The index requested by the caller
-  std::size_t requestedIndex;
+class ListOutOfBoundsException: public std::out_of_range {
+  std::size_t _size;
+  std::size_t _requestedIndex;
+  
+public:
+  
+  /// The `size` of the list when the access occurred
+  [[nodiscard]]
+  std::size_t size() const noexcept;
+  
+  /// The `index` that was used (or equivalent)
+  [[nodiscard]]
+  std::size_t requestedIndex() const noexcept;
   
   ListOutOfBoundsException(std::size_t size, std::size_t requestedIndex);
 };
@@ -108,7 +116,7 @@ public:
   
   template<typename Self>
   requires (std::is_lvalue_reference_v<Self>)
-  [[nodiscard]] auto&& front(this Self&& self) {
+  [[nodiscard]] decltype(auto) front(this Self&& self) {
     if (self._count == 0) {
       throw ListOutOfBoundsException(0, 0);
     }
@@ -117,11 +125,47 @@ public:
   
   template<typename Self>
   requires (std::is_lvalue_reference_v<Self>)
-  [[nodiscard]] auto&& back(this Self&& self) {
+  [[nodiscard]] decltype(auto) back(this Self&& self) {
     if (self._count == 0) {
       throw ListOutOfBoundsException(0, 0);
     }
     return std::forward_like<Self>(self._back->value);
+  }
+  
+  template<typename Self>
+  requires (std::is_lvalue_reference_v<Self>)
+  [[nodiscard]] decltype(auto) operator [](this Self&& self, std::size_t n) {
+    
+    /// Bounds check
+    if (n >= self._count) {
+      throw ListOutOfBoundsException(self._count, n);
+    }
+    
+    /// Choose the closer end to move from
+    bool fromFront = true;
+    std::size_t distance = n;
+    if (n > (self._count - n)) {
+      fromFront = false;
+      distance = self._count - n - 1;
+    }
+      
+    /// Traverse list until node is found
+    detail::ListNode<T> *curr;
+    if (fromFront) {
+      curr = self._front.get();
+      while (distance > 0) {
+        curr = curr->next.get();
+        distance -= 1;
+      }
+    } else {
+      curr = self._back;
+      while (distance > 0) {
+        curr = curr->prev;
+        distance -= 1;
+      }
+    }
+    
+    return std::forward_like<Self>(curr->value);
   }
 
 };
