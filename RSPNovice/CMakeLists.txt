@@ -2,28 +2,18 @@ cmake_minimum_required(VERSION 3.15)
 
 project(RSPNovice LANGUAGES CXX)
 
-add_library(RSPNovice)
+enable_testing()
 
-set(rsp_novice_include_dir "./include/rsp/novice")
+# MARK: - Google Test
 
-target_sources(
-  RSPNovice
-  PRIVATE
-    "RSPNovice.cpp"
-    "List.cpp"
+include(FetchContent)
 
-  PUBLIC
-    FILE_SET HEADERS
-    BASE_DIRS
-      "include"
-    FILES
-      "${rsp_novice_include_dir}/novice.hpp"
-      "${rsp_novice_include_dir}/BST.hpp"
-      "${rsp_novice_include_dir}/Graph.hpp"
-      "${rsp_novice_include_dir}/concepts.hpp"
-      "${rsp_novice_include_dir}/List.hpp"
+FetchContent_Declare(
+  GoogleTest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.18.0
 )
 
-# MARK: - Testing
-enable_testing()
-add_subdirectory(tests)
+FetchContent_MakeAvailable(GoogleTest)
+
+add_subdirectory(novice)
