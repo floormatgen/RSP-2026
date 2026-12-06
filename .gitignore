@@ -1,0 +1,23 @@
+# MacOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# CMake
+build/
+
+# SwiftPM
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.netrc
+lcov.info
+Package.resolved
+
+# ClangD
+.cache/
