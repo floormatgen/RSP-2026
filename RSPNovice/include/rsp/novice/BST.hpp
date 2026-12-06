@@ -19,19 +19,23 @@ struct BSTNode {
   
   template<typename V>
   requires (std::same_as<std::remove_cvref_t<V>, T>)
-  void insert(V&& newValue) {
-    assert(newValue != value && "Cannot add existing value");
-    if (newValue < value) {
+  bool insert(V&& newValue) {
+    if (newValue == value) {
+      /// Ignore duplicate values
+      return false;
+    } else if (newValue < value) {
       if (left == nullptr) {
         left = std::make_unique<BSTNode>(std::forward<V>(newValue));
+        return true;
       } else {
-        left->insert(std::forward<V>(newValue));
+        return left->insert(std::forward<V>(newValue));
       }
     } else {
       if (right == nullptr) {
         right = std::make_unique<BSTNode>(std::forward<V>(newValue));
+        return true;
       } else {
-        right->insert(std::forward<V>(newValue));
+        return right->insert(std::forward<V>(newValue));
       }
     }
   }
@@ -49,22 +53,33 @@ struct BSTNode {
     }
   }
 
-  static void _removeImpl(std::unique_ptr<BSTNode>& node, const T& valueToRemove) {
+  static void _removeImpl(std::unique_ptr<BSTNode>& node,
+                          const T& valueToRemove,
+                          bool& didRemove) {
+    
+    /// Check if the node we want to remove exists
+    if (node == nullptr) {
+      didRemove = false;
+      return;
+    }
 
     /// First find the node to remove
     if (valueToRemove < node->value) {
-      return _removeImpl(node->left, valueToRemove);
+      return _removeImpl(node->left, valueToRemove, didRemove);
     } else if (valueToRemove > node->value) {
-      return _removeImpl(node->right, valueToRemove);
+      return _removeImpl(node->right, valueToRemove, didRemove);
     }
+    
+    /// We are going to remove a node
+    didRemove = true;
 
-    // Easy case: When the node has no children
+    /// Easy case: When the node has no children
     if (node->left == nullptr && node->right == nullptr) {
       node = nullptr;
       return;
     }
 
-    // Easy case: When the node has one child
+    /// Easy case: When the node has one child
     if (node->left == nullptr) {
       node = std::move(node->right);
       return;
@@ -105,12 +120,12 @@ public:
 
   template<typename V>
   requires(std::same_as<std::remove_cvref_t<V>, T>)
-  void insert(V&& newValue) {
+  bool insert(V&& newValue) {
     if (root == nullptr) {
       root = std::make_unique<detail::BSTNode<T>>(std::forward<V>(newValue));
-      return;
+      return true;
     }
-    root->insert(std::forward<V>(newValue));
+    return root->insert(std::forward<V>(newValue));
   }
   
   [[nodiscard]]
@@ -119,9 +134,10 @@ public:
     return root->contains(testValue);
   }
   
-  void remove(const T& valueToRemove) {
-    if (root == nullptr) { return; }
-    detail::BSTNode<T>::_removeImpl(root, valueToRemove);
+  bool remove(const T& valueToRemove) {
+    bool didRemove = false;
+    detail::BSTNode<T>::_removeImpl(root, valueToRemove, didRemove);
+    return didRemove;
   }
 
 };

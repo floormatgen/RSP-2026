@@ -38,10 +38,9 @@ public:
   [[nodiscard]]
   bool hasEdge(const T& fromNode, const T& toNode) const noexcept {
     if (!hasNode(fromNode) || !hasNode(toNode)) { return false; }
-    /// We use `.find(_:)` instead of `operator []` because `operator []` doesn't have
+    /// We use `.at(_:)` instead of `operator []` because `operator []` doesn't have
     /// a `const` overload.
-    const auto& pair = *(_edges.find(fromNode));
-    return pair.second.contains(toNode);
+    return _edges.at(fromNode).contains(toNode);
   }
   
   template<typename V>

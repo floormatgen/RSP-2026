@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "_base-preset",
+      "hidden": true,
+      "binaryDir": "./build",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "23",
+        "CMAKE_CXX_STANDARD_REQUIRED": true,
+        "CMAKE_CXX_EXTENSIONS": false,
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true
+      }
+    },
+    {
+      "name": "_debug-preset",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RSP_SANITIZERS": true
+      }
+    },
+    {
+      "name": "xcode-preset",
+      "displayName": "Xcode",
+      "inherits": [
+        "_base-preset"
+      ],
+      "generator": "Xcode",
+      "toolchainFile": "../toolchains/appleclang.cmake"
+    }
+  ]
+}
