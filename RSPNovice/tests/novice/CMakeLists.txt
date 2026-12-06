@@ -12,6 +12,7 @@ target_sources(
     "BSTTests.cpp"
     "GraphTests.cpp"
     "conceptsTests.cpp"
+    "ListTests.cpp"
 )
 
 include(GoogleTest)

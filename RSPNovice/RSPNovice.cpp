@@ -1,1 +1,1 @@
-#include "rsp/novice/novice.hpp"
+#include "rsp/novice/novice.hpp" // IWYU pragma: keep

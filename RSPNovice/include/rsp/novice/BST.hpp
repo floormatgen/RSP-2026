@@ -19,6 +19,10 @@ struct BSTNode {
   
   template<typename V>
   requires (std::same_as<std::remove_cvref_t<V>, T>)
+  BSTNode(V&& value): value (std::forward<V>(value)) {}
+  
+  template<typename V>
+  requires (std::same_as<std::remove_cvref_t<V>, T>)
   bool insert(V&& newValue) {
     if (newValue == value) {
       /// Ignore duplicate values

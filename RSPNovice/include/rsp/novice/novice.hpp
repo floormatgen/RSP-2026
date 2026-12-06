@@ -5,6 +5,7 @@
 #include "BST.hpp"
 #include "Graph.hpp"
 #include "concepts.hpp"
+#include "List.hpp"
 // IWYU pragma: end_exports
 
 #endif /* RSP_NOVICE_NOVICE_HPP */
