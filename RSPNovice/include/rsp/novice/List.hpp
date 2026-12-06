@@ -5,7 +5,9 @@
 #include <cstddef>
 #include <utility>
 #include <memory>
+#include <type_traits>
 #include <concepts>
+#include <stdexcept>
 
 // MARK: - ListNode
 
@@ -23,6 +25,22 @@ struct ListNode {
 };
 
 } /* rsp::novice::detail */
+
+// MARK: - ListOutOfBoundsException
+
+namespace rsp::novice {
+
+/// Thrown when attempting to access a list outside of its bounds
+struct ListOutOfBoundsException: public std::out_of_range {
+  /// The amount of elements within the list
+  std::size_t size;
+  /// The index requested by the caller
+  std::size_t requestedIndex;
+  
+  ListOutOfBoundsException(std::size_t size, std::size_t requestedIndex);
+};
+
+} /* rsp::novice */
 
 // MARK: - List
 
@@ -86,6 +104,24 @@ public:
     newNode->next = std::move(_front);
     _front = std::move(newNode);
     _count += 1;
+  }
+  
+  template<typename Self>
+  requires (std::is_lvalue_reference_v<Self>)
+  [[nodiscard]] auto&& front(this Self&& self) {
+    if (self._count == 0) {
+      throw ListOutOfBoundsException(0, 0);
+    }
+    return self._front->value;
+  };
+  
+  template<typename Self>
+  requires (std::is_lvalue_reference_v<Self>)
+  [[nodiscard]] auto&& back(this Self&& self) {
+    if (self._count == 0) {
+      throw ListOutOfBoundsException(0, 0);
+    }
+    return self._back->value;
   }
 
 };

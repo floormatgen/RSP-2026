@@ -1,5 +1,8 @@
 #include <gtest/gtest.h>
 
+#include <string>
+#include <utility>
+
 #include "rsp/novice/List.hpp"
 
 using namespace rsp::novice;
@@ -16,6 +19,8 @@ TEST(ListTests, CanAddToBack) {
   ASSERT_EQ(list.count(), 1);
   list.append(20);
   ASSERT_EQ(list.count(), 2);
+  ASSERT_EQ(list.front(), 10);
+  ASSERT_EQ(list.back(), 20);
 }
 
 TEST(ListTests, CanAddToFront) {
@@ -24,4 +29,16 @@ TEST(ListTests, CanAddToFront) {
   ASSERT_EQ(list.count(), 1);
   list.prepend(67);
   ASSERT_EQ(list.count(), 2);
+  ASSERT_EQ(list.front(), 67);
+  ASSERT_EQ(list.back(), 42);
+}
+
+TEST(ListTests, ThrowsOnBadFrontAccess) {
+  const List<std::string> list;
+  ASSERT_THROW(std::ignore = list.front(), ListOutOfBoundsException);
+}
+
+TEST(ListTests, ThrowsOnBadBackAccess) {
+  const List<std::string> list;
+  ASSERT_THROW(std::ignore = list.back(), ListOutOfBoundsException);
 }

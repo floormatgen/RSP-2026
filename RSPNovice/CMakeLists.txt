@@ -10,6 +10,7 @@ target_sources(
   RSPNovice
   PRIVATE
     "RSPNovice.cpp"
+    "List.cpp"
 
   PUBLIC
     FILE_SET HEADERS
