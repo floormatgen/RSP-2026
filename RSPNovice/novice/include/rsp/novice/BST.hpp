@@ -16,6 +16,7 @@ struct BSTNode {
   T value;
   std::unique_ptr<BSTNode> left;
   std::unique_ptr<BSTNode> right;
+  BSTNode *parent = nullptr;
   
   template<typename V>
   requires (std::same_as<std::remove_cvref_t<V>, T>)
@@ -30,6 +31,7 @@ struct BSTNode {
     } else if (newValue < value) {
       if (left == nullptr) {
         left = std::make_unique<BSTNode>(std::forward<V>(newValue));
+        left->parent = this;
         return true;
       } else {
         return left->insert(std::forward<V>(newValue));
@@ -37,6 +39,7 @@ struct BSTNode {
     } else {
       if (right == nullptr) {
         right = std::make_unique<BSTNode>(std::forward<V>(newValue));
+        right->parent = this;
         return true;
       } else {
         return right->insert(std::forward<V>(newValue));
@@ -84,11 +87,16 @@ struct BSTNode {
     }
 
     /// Easy case: When the node has one child
+    BSTNode *newParent;
     if (node->left == nullptr) {
+      newParent = node->parent;
       node = std::move(node->right);
+      node->parent = newParent;
       return;
     } else if (node->right == nullptr) {
+      newParent = node->parent;
       node = std::move(node->left);
+      node->parent = newParent;
       return;
     }
 
@@ -109,7 +117,7 @@ struct BSTNode {
   
 };
 
-} /* rsp::novice */
+} /* rsp::novice::detail */
 
 // MARK: - BST
 
@@ -123,7 +131,7 @@ class BST {
 public:
 
   template<typename V>
-  requires(std::same_as<std::remove_cvref_t<V>, T>)
+  requires (std::same_as<std::remove_cvref_t<V>, T>)
   bool insert(V&& newValue) {
     if (root == nullptr) {
       root = std::make_unique<detail::BSTNode<T>>(std::forward<V>(newValue));
