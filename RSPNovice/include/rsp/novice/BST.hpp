@@ -90,7 +90,7 @@ struct BSTNode {
 
     /// Otherwise, we need to find a valid node to replace
     /// - We do this by finding the largest value in the left subtree
-    node->value = std::move(_consumeLargest(node->left));
+    node->value = _consumeLargest(node->left);
   }
 
   [[nodiscard]]

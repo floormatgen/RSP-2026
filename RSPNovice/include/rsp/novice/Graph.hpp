@@ -7,6 +7,8 @@
 #include <concepts>
 #include <unordered_map>
 #include <unordered_set>
+#include <queue>
+#include <ranges>
 
 #include "rsp/novice/concepts.hpp"
 
@@ -41,6 +43,31 @@ public:
     /// We use `.at(_:)` instead of `operator []` because `operator []` doesn't have
     /// a `const` overload.
     return _edges.at(fromNode).contains(toNode);
+  }
+  
+  [[nodiscard]]
+  bool isReachable(const T& fromNode, const T& toNode) const {
+    if (fromNode == toNode) { return true; }
+    
+    std::unordered_set<T> seen;
+    std::queue<T> nodeQueue;
+    nodeQueue.push(fromNode);
+    seen.insert(fromNode);
+    
+    while (!nodeQueue.empty()) {
+      T nextNode = nodeQueue.front();
+      nodeQueue.pop();
+      assert(seen.contains(nextNode));
+      const auto& nodeEdges = _edges.at(nextNode);
+      for (const T& edge : nodeEdges) {
+        if (seen.contains(edge)) { continue; }
+        if (edge == toNode) { return true; }
+        seen.insert(edge);
+        nodeQueue.push(edge);
+      }
+    }
+    
+    return false;
   }
   
   template<typename V>
