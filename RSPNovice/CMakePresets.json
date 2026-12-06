@@ -4,7 +4,7 @@
     {
       "name": "_base-preset",
       "hidden": true,
-      "binaryDir": "./build",
+      "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_CXX_STANDARD": "23",
         "CMAKE_CXX_STANDARD_REQUIRED": true,
