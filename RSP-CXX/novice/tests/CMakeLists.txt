@@ -1,13 +1,13 @@
-add_executable(RSPNoviceTests)
+add_executable(rsp.novice.tests)
 
 target_link_libraries(
-  RSPNoviceTests
-  RSPNovice
+  rsp.novice.tests
+  rsp.novice
   GTest::gtest_main
 )
 
 target_sources(
-  RSPNoviceTests
+  rsp.novice.tests
   PRIVATE
     "BSTTests.cpp"
     "GraphTests.cpp"
@@ -18,7 +18,7 @@ target_sources(
 include(GoogleTest)
 
 if (${CMAKE_GENERATOR} STREQUAL "Xcode")
-  gtest_discover_tests(RSPNoviceTests DISCOVERY_MODE PRE_TEST)
+  gtest_discover_tests(rsp.novice.tests DISCOVERY_MODE PRE_TEST)
 else()
-  gtest_discover_tests(RSPNoviceTests)
+  gtest_discover_tests(rsp.novice.tests)
 endif()

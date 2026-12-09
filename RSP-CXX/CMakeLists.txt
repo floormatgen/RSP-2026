@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.15)
 
-project(RSPNovice LANGUAGES CXX)
+project(RSP LANGUAGES CXX)
 
 enable_testing()
 

@@ -6,6 +6,7 @@
 #include "Graph.hpp"
 #include "concepts.hpp"
 #include "List.hpp"
+#include "metafns.hpp"
 // IWYU pragma: end_exports
 
 #endif /* RSP_NOVICE_NOVICE_HPP */

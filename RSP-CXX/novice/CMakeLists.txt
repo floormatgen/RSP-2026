@@ -1,9 +1,10 @@
-add_library(RSPNovice)
+add_library(rsp.novice)
+add_library(RSP::Novice ALIAS rsp.novice)
 
 set(rsp_novice_include_dir "./include/rsp/novice")
 
 target_sources(
-  RSPNovice
+  rsp.novice
   PRIVATE
     "RSPNovice.cpp"
     "List.cpp"
@@ -18,6 +19,7 @@ target_sources(
       "${rsp_novice_include_dir}/Graph.hpp"
       "${rsp_novice_include_dir}/concepts.hpp"
       "${rsp_novice_include_dir}/List.hpp"
+      "${rsp_novice_include_dir}/metafns.hpp"
 )
 
 add_subdirectory(tests)

@@ -6,12 +6,14 @@
 #include <concepts>
 #include <cassert>
 
+#include "rsp/novice/metafns.hpp"
+
 // MARK: - BST Node
 
 namespace rsp::novice::detail {
   
 template<typename T>
-requires (std::totally_ordered<T>)
+requires (std::totally_ordered<T> && std::same_as<std::remove_cv_t<T>, T>)
 struct BSTNode {
   T value;
   std::unique_ptr<BSTNode> left;
@@ -119,12 +121,37 @@ struct BSTNode {
 
 } /* rsp::novice::detail */
 
+// MARK: - BST Iterator
+
+namespace rsp::novice::detail {
+
+template<typename T>
+class BSTIterator {
+  using Node = BSTNode<std::remove_const_t<T>>;
+  
+  Node *_node = nullptr;
+  bool _isTerminal = false;
+
+public:
+  [[nodiscard]] T& operator *() const {
+    assert(_node != nullptr && !_isTerminal);
+    return *_node;
+  }
+  
+  BSTIterator& operator ++() {
+    
+  }
+
+};
+
+} /* rsp::novice::detail */
+
 // MARK: - BST
 
 namespace rsp::novice {
 
 template<typename T>
-requires (std::totally_ordered<T>)
+requires (std::totally_ordered<T> && std::same_as<std::remove_cv_t<T>, T>)
 class BST {
   std::unique_ptr<detail::BSTNode<T>> root;
   
@@ -151,6 +178,13 @@ public:
     detail::BSTNode<T>::_removeImpl(root, valueToRemove, didRemove);
     return didRemove;
   }
+  
+  // Ranges support
+  using value_type = T;
+  using iterator = detail::BSTIterator<T>;
+  using const_iterator = detail::BSTIterator<const T>;
+  
+  
 
 };
 
