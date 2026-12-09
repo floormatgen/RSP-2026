@@ -6,7 +6,6 @@ set(rsp_novice_include_dir "./include/rsp/novice")
 target_sources(
   rsp.novice
   PRIVATE
-    "RSPNovice.cpp"
     "List.cpp"
 
   PUBLIC

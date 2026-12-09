@@ -18,68 +18,68 @@ List<std::string> makeListByConsumingRange(Sequence<std::string> auto&& range);
 
 TEST(ListTests, CanCreateList) {
   List<int> list;
-  ASSERT_EQ(list.count(), 0);
-  ASSERT_TRUE(list.isEmpty());
+  EXPECT_EQ(list.count(), 0);
+  EXPECT_TRUE(list.isEmpty());
 }
 
 TEST(ListTests, CanAddToBack) {
   List<int> list;
   list.append(10);
-  ASSERT_EQ(list.count(), 1);
+  EXPECT_EQ(list.count(), 1);
   list.append(20);
-  ASSERT_EQ(list.count(), 2);
-  ASSERT_EQ(list.front(), 10);
-  ASSERT_EQ(list.back(), 20);
+  EXPECT_EQ(list.count(), 2);
+  EXPECT_EQ(list.front(), 10);
+  EXPECT_EQ(list.back(), 20);
 }
 
 TEST(ListTests, CanAddToFront) {
   List<int> list;
   list.prepend(42);
-  ASSERT_EQ(list.count(), 1);
+  EXPECT_EQ(list.count(), 1);
   list.prepend(67);
-  ASSERT_EQ(list.count(), 2);
-  ASSERT_EQ(list.front(), 67);
-  ASSERT_EQ(list.back(), 42);
+  EXPECT_EQ(list.count(), 2);
+  EXPECT_EQ(list.front(), 67);
+  EXPECT_EQ(list.back(), 42);
 }
 
 TEST(ListTests, ThrowsOnBadFrontAccess) {
   const List<std::string> list;
-  ASSERT_THROW(std::ignore = list.front(), ListOutOfBoundsException);
+  EXPECT_THROW(std::ignore = list.front(), ListOutOfBoundsException);
 }
 
 TEST(ListTests, ThrowsOnBadBackAccess) {
   const List<std::string> list;
-  ASSERT_THROW(std::ignore = list.back(), ListOutOfBoundsException);
+  EXPECT_THROW(std::ignore = list.back(), ListOutOfBoundsException);
 }
 
 TEST(ListTests, ThrowsOnEmptySubscript) {
   const List<std::string> list;
-  ASSERT_THROW(std::ignore = list[0], ListOutOfBoundsException);
+  EXPECT_THROW(std::ignore = list[0], ListOutOfBoundsException);
 }
 
 TEST(ListTests, CanSubscriptNear) {
   const List<std::string> list = makeSimpleList();
-  ASSERT_EQ(list[0], "hello");
-  ASSERT_EQ(list[1], "world");
+  EXPECT_EQ(list[0], "hello");
+  EXPECT_EQ(list[1], "world");
 }
 
 TEST(ListTests, CanSubscriptFar) {
   const List<std::string> list = makeSimpleList();
-  ASSERT_EQ(list[8], "This string is very very really very long");
-  ASSERT_EQ(list[7], "eggs");
+  EXPECT_EQ(list[8], "This string is very very really very long");
+  EXPECT_EQ(list[7], "eggs");
 }
 
 TEST(ListTests, ThrowsOnInvalidSubscript) {
   const List<std::string> list = makeSimpleList();
-  ASSERT_THROW(std::ignore = list[9], ListOutOfBoundsException);
+  EXPECT_THROW(std::ignore = list[9], ListOutOfBoundsException);
 }
 
 TEST(ListTests, CanModifyThroughSubscript) {
   List<std::string> list = makeSimpleList();
   auto& location = list[8];
-  ASSERT_EQ(location, "This string is very very really very long");
+  EXPECT_EQ(location, "This string is very very really very long");
   location = "No it's not";
-  ASSERT_EQ(location, list[8]);
+  EXPECT_EQ(location, list[8]);
 }
 
 // MARK: - Utility

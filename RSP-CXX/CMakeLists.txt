@@ -16,4 +16,6 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(GoogleTest)
 
+# Targets
 add_subdirectory(novice)
+add_subdirectory(testutils)
