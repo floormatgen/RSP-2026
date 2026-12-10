@@ -13,6 +13,7 @@ target_sources(
     BASE_DIRS
       "include"
     FILES
+      "${rsp_testutils_include_dir}/testutils.hpp"
       "${rsp_testutils_include_dir}/Ro5Counter.hpp"
 )
 

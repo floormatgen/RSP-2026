@@ -5,6 +5,7 @@
 #include "rsp/novice/Graph.hpp"
 
 using namespace rsp::novice;
+using namespace std::string_literals;
 
 TEST(GraphTests, CanCreateGraph) {
   Graph<int> graph;
@@ -44,9 +45,9 @@ TEST(GraphTests, CanInsertEdges) {
 
 TEST(GraphTests, CanCheckIfEdgesAreConnected) {
   Graph<std::string> graph;
-  EXPECT_TRUE(graph.insertNode(std::string("a")));
-  EXPECT_TRUE(graph.insertNode(std::string("b")));
-  EXPECT_TRUE(graph.insertNode(std::string("c")));
+  EXPECT_TRUE(graph.insertNode("a"s));
+  EXPECT_TRUE(graph.insertNode("b"s));
+  EXPECT_TRUE(graph.insertNode("c"s));
   EXPECT_EQ(graph.nodeCount(), 3);
   
   EXPECT_TRUE(graph.insertEdge("a", "b"));

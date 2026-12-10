@@ -3,18 +3,18 @@
 
 namespace rsp::novice::detail {
 
-template<typename Src, typename Dst>
+template<typename T, typename U>
 struct carry_const {
-  using type = Dst;
+  using type = U;
 };
 
-template<typename Src, typename Dst>
-struct carry_const<const Src, Dst> {
-  using type = const Dst;
+template<typename T, typename U>
+struct carry_const<const T, U> {
+  using type = const U;
 };
 
-template<typename Src, typename Dst>
-using carry_const_t = typename carry_const<Src, Dst>::type;
+template<typename T, typename U>
+using carry_const_t = typename carry_const<T, U>::type;
 
 } /* rsp::novice::detail */
 
