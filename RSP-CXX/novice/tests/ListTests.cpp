@@ -42,6 +42,21 @@ TEST(ListTests, CanAddToFront) {
   EXPECT_EQ(list.back(), 42);
 }
 
+TEST(ListTests, CanAddMultipleToFront) {
+  List<int> list;
+  list.prepend(1);
+  list.prepend(2);
+  list.prepend(3);
+  list.prepend(4);
+  list.prepend(5);
+  
+  EXPECT_EQ(list.count(), 5);
+  
+  std::ranges::for_each(std::views::iota(0uz, 5uz), [&](std::size_t i) {
+    EXPECT_EQ(list[i], 5 - i);
+  });
+}
+
 TEST(ListTests, ThrowsOnBadFrontAccess) {
   const List<std::string> list;
   EXPECT_THROW(std::ignore = list.front(), ListOutOfBoundsException);

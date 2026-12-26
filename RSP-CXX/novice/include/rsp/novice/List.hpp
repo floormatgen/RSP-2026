@@ -108,7 +108,7 @@ public:
     
     /// Otherwise add to the beginning
     assert(_back != nullptr && _count > 0 && "List is inconsistent");
-    newNode->prev = _front.get();
+    _front->prev = newNode.get();
     newNode->next = std::move(_front);
     _front = std::move(newNode);
     _count += 1;
